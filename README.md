@@ -21,3 +21,6 @@ Aplikasi HTML statik untuk GitHub Pages. Memisahkan PDF pukal kepada slip indivi
 - Mod 2 halaman menggabungkan pasangan halaman berurutan menjadi satu slip; semak susunan PDF dahulu.
 - PDF contoh pengguna mempunyai 30 halaman slip dan 1 halaman kosong. Terdapat juga nombor dokumen bukan 12 digit, jadi medan menyokong huruf dan nombor.
 - Jangan muat naik PDF keputusan sebenar ke repositori awam GitHub.
+
+## Pembetulan pengesanan No. KP
+Versi ini mengutamakan No. KP Malaysia **12 digit tepat**, supaya label berikutnya (seperti `Jantina`) tidak terserap ke dalam nama fail. Sila muat naik semula `index.html` dan refresh halaman selepas kemas kini.

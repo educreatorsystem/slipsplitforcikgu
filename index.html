@@ -30,7 +30,24 @@ const selectFile=f=>{if(!f)return;if(!(f.type==='application/pdf'||/\.pdf$/i.tes
 drop.onclick=()=>file.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click();}};file.onchange=()=>selectFile(file.files[0]);
 drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag');};drop.ondragleave=()=>drop.classList.remove('drag');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');selectFile(e.dataTransfer.files[0]);};
 $('reset').onclick=()=>{file.value='';$('fileName').textContent='Klik atau seret PDF keputusan pukal ke sini';$('results').classList.add('hide');$('status').classList.add('hide');$('progress').classList.add('hide');$('analyze').disabled=true;pdfBytes=null;items=[];totalPages=0;};
-function extractID(t){let m=t.match(/(?:NO\.?\s*(?:K\.?\s*P\.?|KAD\s*PENGENALAN|PENGENALAN|PASPORT|DOKUMEN)|IC\s*(?:NO\.?)?|MYKAD)\s*[:：-]?\s*([A-Z0-9][A-Z0-9\s-]{5,22})/i);if(m){let v=normalize(m[1]);if(valid(v))return v;}m=t.match(/(?<!\d)\d{12}(?!\d)/);return m?m[0]:'';}
+function extractID(t){
+  // Malaysian MyKad is exactly 12 digits. Prioritise it so adjacent labels
+  // such as "Jantina" never become part of the downloaded filename.
+  const source=String(t||'').replace(/\s+/g,' ');
+  const labels=/(?:NO\.?\s*(?:K\.?\s*P\.?|KAD\s*PENGENALAN|PENGENALAN|PASPORT|DOKUMEN)|IC\s*(?:NO\.?)?|MYKAD)\s*[:：-]?\s*/gi;
+  let match;
+  while((match=labels.exec(source))!==null){
+    const after=source.slice(labels.lastIndex);
+    const ic=after.match(/^((?:\d[\s-]*){12})(?!\s*\d)/);
+    if(ic)return ic[1].replace(/\D/g,'');
+    // For non-MyKad IDs, read just the immediate token and never include
+    // a following document field such as "Jantina".
+    const other=after.match(/^([A-Z0-9]+(?:-[A-Z0-9]+)*)\b/i);
+    if(other){const id=normalize(other[1]);if(valid(id)&&!/^JANTINA$/i.test(id))return id;}
+  }
+  const standalone=source.match(/(?<!\d)\d{12}(?!\d)/);
+  return standalone?standalone[0]:'';
+}
 function extractName(t){let m=t.match(/\bNama\s*[:：]\s*(.{4,110}?)(?=\s*(?:Tahun\s*\/\s*Tingkatan|Tingkatan|No\.?\s*K\.?\s*P\.?)|$)/i);if(m)return m[1].trim().replace(/\s+/g,' ');return '—';}
 function cleanItems(tokens){const filtered=tokens.map(x=>String(x.str||'').trim()).filter(Boolean);return filtered.join(' ').replace(/\s+/g,' ');}
 async function analyze(){if(!file.files[0]||working)return;if(!window.pdfjsLib||!window.PDFLib||!window.JSZip){showStatus('Pustaka PDF tidak dapat dimuatkan. Semak sambungan Internet dan buka semula halaman.','error');return;}busy(true);$('results').classList.add('hide');try{showStatus('Membaca halaman PDF…');progress(2);pdfBytes=new Uint8Array(await file.files[0].arrayBuffer());const doc=await pdfjsLib.getDocument({data:pdfBytes.slice()}).promise;totalPages=doc.numPages;const pages=[];for(let i=1;i<=totalPages;i++){const p=await doc.getPage(i);const c=await p.getTextContent();const t=cleanItems(c.items);pages.push({num:i,text:t,blank:!t.trim()&&p.getOperatorList?false:false});if(i%3===0||i===totalPages){progress(Math.floor(i/totalPages*78));await new Promise(r=>setTimeout(r,0));}}
