@@ -1,26 +1,24 @@
-# Pemisah Slip Keputusan PDF
+# Pemisah Slip Keputusan V3
 
-Aplikasi HTML statik untuk GitHub Pages. Memisahkan PDF pukal kepada slip individu, dengan nama fail menggunakan No. KP atau nombor dokumen.
+Sistem GitHub Pages (statik) untuk pecahkan PDF keputusan pukal kepada PDF individu.
 
-## Cara menerbitkan
-1. Buat repositori GitHub baharu (contoh `pemisah-slip`).
-2. Muat naik fail `index.html` pada root repositori.
-3. Buka Settings → Pages → Build and deployment → Deploy from a branch → `main` dan folder `/(root)` → Save.
-4. Buka `https://USERNAME.github.io/pemisah-slip/`.
+**Nama fail:** `NoKP_Pentaksiran_Tahun.pdf`
+
+Contoh:
+- `120101011234_UASA_2026.pdf`
+- `120101011234_UPSA_2026.pdf`
+- `090811050418_PERCUBAAN_SPM_2026.pdf`
 
 ## Cara guna
-1. Muat naik PDF pukal.
-2. Pilih `1 halaman = 1 murid` atau `2 halaman = 1 murid`.
-3. Klik `Analisis PDF`.
-4. Semak dan betulkan nama fail pada jadual.
-5. Klik `PDF` untuk fail individu atau `Muat turun semua (ZIP)`.
+1. Buka `index.html` melalui GitHub Pages.
+2. Muat naik PDF pukal yang mempunyai teks boleh dipilih.
+3. Pilih 1 atau 2 halaman setiap slip, kemudian Analisis PDF.
+4. Semak/betulkan No. KP, pentaksiran dan tahun pada setiap baris.
+5. Muat turun PDF individu atau ZIP.
 
-### Nota penting
-- Aplikasi memerlukan Internet untuk memuatkan perpustakaan JavaScript dari CDN tetapi dokumen murid diproses **di pelayar**, bukan dimuat naik ke pelayan aplikasi.
-- Pemprosesan bergantung pada teks boleh pilih dalam PDF. Dokumen imbasan tanpa lapisan teks memerlukan semakan/input nombor secara manual.
-- Mod 2 halaman menggabungkan pasangan halaman berurutan menjadi satu slip; semak susunan PDF dahulu.
-- PDF contoh pengguna mempunyai 30 halaman slip dan 1 halaman kosong. Terdapat juga nombor dokumen bukan 12 digit, jadi medan menyokong huruf dan nombor.
-- Jangan muat naik PDF keputusan sebenar ke repositori awam GitHub.
+Sistem mengesan pentaksiran popular: UASA, UPSA, PBD, PAT, PPT, Percubaan SPM/STPM, SPM, STPM dan Ujian bernombor. Jenis lain boleh diisi manual. Pengesanan tahun mengutamakan label TAHUN/SESI pada tajuk. Entri tanpa pentaksiran atau tahun tidak dimuat turun sehingga diisi. Kombinasi NoKP+Pentaksiran+Tahun yang berulang disekat daripada ZIP untuk mengelakkan fail tertimpa.
 
-## Pembetulan pengesanan No. KP
-Versi ini mengutamakan No. KP Malaysia **12 digit tepat**, supaya label berikutnya (seperti `Jantina`) tidak terserap ke dalam nama fail. Sila muat naik semula `index.html` dan refresh halaman selepas kemas kini.
+**Privasi:** PDF murid diproses pada pelayar pengguna; hanya `index.html` diterbitkan ke GitHub. **Had:** PDF imbasan tanpa teks tidak menyokong pengesanan automatik (masukkan maklumat manual). Format yang menggunakan jumlah halaman berubah-ubah untuk setiap murid perlu diasingkan dahulu atau gunakan mod tetap dengan teliti.
+
+## Publish
+Upload `index.html` ke repositori dan aktifkan GitHub Settings > Pages > Deploy from a branch > main / root.
