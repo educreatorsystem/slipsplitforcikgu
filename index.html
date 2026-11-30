@@ -8,10 +8,10 @@
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand">EDU TOOLS · PEMPROSES PDF</div><h1>Pemisah Slip Keputusan</h1><p>Asingkan PDF keputusan pukal kepada slip individu dan namakan setiap fail mengikut format <b>NoKP_Pentaksiran_Tahun.pdf</b> — menyokong pelbagai pentaksiran bagi murid yang sama tanpa mengubah slip asal.</p></div></header>
+<header><div class="wrap"><div class="brand">EDU TOOLS · PEMPROSES PDF</div><h1>Pemisah Slip Keputusan</h1><p>Asingkan PDF keputusan pukal kepada slip individu dan namakan setiap fail mengikut format <b>NoKP_Pentaksiran_Tahun.pdf</b> — termasuk slip PBD berbilang halaman, serta pelbagai pentaksiran bagi murid yang sama tanpa mengubah slip asal.</p></div></header>
 <main class="wrap">
-<section class="panel"><div class="step">01 · Muat naik & tetapan</div><div class="drop" id="drop" role="button" tabindex="0"><div class="big">📄</div><strong id="fileName">Klik atau seret PDF keputusan pukal ke sini</strong><div class="muted">Fail PDF sahaja · Tidak dihantar ke pelayan</div><input id="file" type="file" accept="application/pdf,.pdf"></div><div class="options"><div class="field"><label for="mode">Susunan slip</label><select id="mode"><option value="1">1 halaman = 1 murid</option><option value="2">2 halaman = 1 murid</option></select></div><label class="check"><input type="checkbox" id="skipBlank" checked> Abaikan halaman yang benar-benar kosong</label><div class="actions"><button id="analyze" class="btn" disabled>Analisis PDF</button><button id="reset" class="btn secondary">Kosongkan</button></div></div><div class="privacy">🔒 <span>Data diproses secara setempat dalam pelayar anda. Jangan muat naik PDF murid ke repositori awam GitHub; terbitkan <b>index.html</b> sahaja.</span></div><div id="status" class="notice hide" role="status"></div><div id="progress" class="progress hide"><div id="progressFill"></div></div></section>
-<section class="panel hide" id="results"><div class="row"><div><div class="step">02 · Semak slip individu</div><h2 style="margin:0;font-size:21px">Senarai slip yang dikesan</h2><div class="muted" style="margin-top:6px">Sistem mengesan No. KP, pentaksiran dan tahun. Semak atau betulkan maklumat sebelum muat turun. Murid yang sama boleh mempunyai pelbagai pentaksiran.</div></div><div class="actions"><button class="btn secondary" id="downloadValid">Muat turun semua (ZIP)</button></div></div><div class="stats"><div class="stat"><div class="num" id="sPages">0</div><small>Halaman asal</small></div><div class="stat"><div class="num" id="sCount">0</div><small>Slip dikesan</small></div><div class="stat"><div class="num" id="sValid">0</div><small>Sedia dimuat turun</small></div><div class="stat"><div class="num" id="sWarn">0</div><small>Perlu semakan</small></div></div><div id="warnings" class="notice warn hide"></div><div class="table-wrap"><table><thead><tr><th>Bil.</th><th>Halaman PDF</th><th>Nama murid (rujukan)</th><th>No. KP / Dokumen</th><th>Pentaksiran</th><th>Tahun</th><th>Nama fail PDF</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="panel"><div class="step">01 · Muat naik & tetapan</div><div class="drop" id="drop" role="button" tabindex="0"><div class="big">📄</div><strong id="fileName">Klik atau seret PDF keputusan pukal ke sini</strong><div class="muted">Fail PDF sahaja · Tidak dihantar ke pelayan</div><input id="file" type="file" accept="application/pdf,.pdf"></div><div class="options"><div class="field"><label for="mode">Susunan slip</label><select id="mode"><option value="auto" selected>Automatik (ikut No. KP / ID Pengenalan)</option><option value="1">1 halaman = 1 murid</option><option value="2">2 halaman = 1 murid</option></select></div><label class="check"><input type="checkbox" id="skipBlank" checked> Abaikan halaman yang benar-benar kosong</label><div class="actions"><button id="analyze" class="btn" disabled>Analisis PDF</button><button id="reset" class="btn secondary">Kosongkan</button></div></div><div class="privacy">🔒 <span>Data diproses secara setempat dalam pelayar anda. Jangan muat naik PDF murid ke repositori awam GitHub; terbitkan <b>index.html</b> sahaja.</span></div><div id="status" class="notice hide" role="status"></div><div id="progress" class="progress hide"><div id="progressFill"></div></div></section>
+<section class="panel hide" id="results"><div class="row"><div><div class="step">02 · Semak slip individu</div><h2 style="margin:0;font-size:21px">Senarai slip yang dikesan</h2><div class="muted" style="margin-top:6px">Sistem menyokong slip PBD dan peperiksaan; halaman sambungan digabungkan secara automatik. Sistem mengesan No. KP, pentaksiran dan tahun. Semak atau betulkan maklumat sebelum muat turun. Murid yang sama boleh mempunyai pelbagai pentaksiran.</div></div><div class="actions"><button class="btn secondary" id="downloadValid">Muat turun semua (ZIP)</button></div></div><div class="stats"><div class="stat"><div class="num" id="sPages">0</div><small>Halaman asal</small></div><div class="stat"><div class="num" id="sCount">0</div><small>Slip dikesan</small></div><div class="stat"><div class="num" id="sValid">0</div><small>Sedia dimuat turun</small></div><div class="stat"><div class="num" id="sWarn">0</div><small>Perlu semakan</small></div></div><div id="warnings" class="notice warn hide"></div><div class="table-wrap"><table><thead><tr><th>Bil.</th><th>Halaman PDF</th><th>Nama murid (rujukan)</th><th>No. KP / Dokumen</th><th>Pentaksiran</th><th>Tahun</th><th>Nama fail PDF</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <div class="foot">Pemisah Slip Keputusan · Serasi dengan GitHub Pages · PDF asal tidak diubah</div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -31,21 +31,20 @@ const validExam=s=>/^[A-Z0-9]+(?:_[A-Z0-9]+)*$/.test(normalizedExam(s))&&normali
 const validYear=s=>/^20\d{2}$/.test(String(s||'').trim());
 const filenameFor=it=>`${normalize(it.id)}_${normalizedExam(it.exam)}_${String(it.year||'').trim()}.pdf`;
 function extractAssessment(t){
-  // Read the page heading instead of guessing from the file name.
-  const source=String(t||'').toUpperCase().replace(/\s+/g,' ').slice(0,1000);
-  const head=(source.match(/(?:SLIP\s+)?(?:KEPUTUSAN\s+)?(?:PEPERIKSAAN|PENTAKSIRAN|UJIAN|PENILAIAN)[^\n]{0,125}/)||[])[0]||source.slice(0,420);
-  const area=head.slice(0,220);
-  if(/\bUASA\b|UJIAN\s+AKHIR\s+SESI\s+AKADEMIK|PENTAKSIRAN\s+AKHIR\s+SESI\s+AKADEMIK/.test(area))return'UASA';
-  if(/\bUPSA\b|UJIAN\s+PERTENGAHAN\s+SESI\s+AKADEMIK|PENTAKSIRAN\s+PERTENGAHAN\s+SESI\s+AKADEMIK/.test(area))return'UPSA';
-  if(/\bPBD\b|PENTAKSIRAN\s+BILIK\s+DARJAH/.test(area))return'PBD';
-  if(/\bPAT\b|PEPERIKSAAN\s+AKHIR\s+TAHUN/.test(area))return'PAT';
-  if(/\bPPT\b|PEPERIKSAAN\s+PERTENGAHAN\s+TAHUN/.test(area))return'PPT';
-  if(/\bPERCUBAAN\b.*\bSPM\b|\bSPM\b.*\bPERCUBAAN\b/.test(area))return'PERCUBAAN_SPM';
-  if(/\bPERCUBAAN\b.*\bSTPM\b|\bSTPM\b.*\bPERCUBAAN\b/.test(area))return'PERCUBAAN_STPM';
-  if(/\bSPM\b/.test(area))return'SPM';
-  if(/\bSTPM\b/.test(area))return'STPM';
-  if(/\bUJK\b/.test(area))return'UJK';
-  if(/\bUJIAN\s*([1-9])\b/.test(area))return'UJIAN_'+area.match(/\bUJIAN\s*([1-9])\b/)[1];
+  // Use report heading, NOT incidental mentions in the table. PBD reports
+  // can contain a UASA column, but the entire document is still PBD.
+  const source=String(t||'').toUpperCase().replace(/\s+/g,' ');
+  const head=source.slice(0,650);
+  if(/PELAPORAN\s+PENTAKSIRAN\s+BILIK\s+DARJAH|PENTAKSIRAN\s+BILIK\s+DARJAH|\bPBD\b/.test(head))return'PBD';
+  if(/\bPERCUBAAN\b.{0,80}\bSPM\b|\bSPM\b.{0,80}\bPERCUBAAN\b/.test(head))return'PERCUBAAN_SPM';
+  if(/\bPERCUBAAN\b.{0,80}\bSTPM\b|\bSTPM\b.{0,80}\bPERCUBAAN\b/.test(head))return'PERCUBAAN_STPM';
+  if(/\bUPSA\b|UJIAN\s+PERTENGAHAN\s+SESI\s+AKADEMIK|PENTAKSIRAN\s+PERTENGAHAN\s+SESI\s+AKADEMIK/.test(head))return'UPSA';
+  if(/\bUASA\b|UJIAN\s+AKHIR\s+SESI\s+AKADEMIK|PENTAKSIRAN\s+AKHIR\s+SESI\s+AKADEMIK/.test(head))return'UASA';
+  if(/\bPAT\b|PEPERIKSAAN\s+AKHIR\s+TAHUN/.test(head))return'PAT';
+  if(/\bPPT\b|PEPERIKSAAN\s+PERTENGAHAN\s+TAHUN/.test(head))return'PPT';
+  if(/\bSPM\b/.test(head))return'SPM';
+  if(/\bSTPM\b/.test(head))return'STPM';
+  const n=head.match(/\bUJIAN\s*([1-9])\b/);if(n)return'UJIAN_'+n[1];
   return'';
 }
 function extractYear(t){
@@ -61,29 +60,58 @@ drop.onclick=()=>file.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '
 drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag');};drop.ondragleave=()=>drop.classList.remove('drag');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');selectFile(e.dataTransfer.files[0]);};
 $('reset').onclick=()=>{file.value='';$('fileName').textContent='Klik atau seret PDF keputusan pukal ke sini';$('results').classList.add('hide');$('status').classList.add('hide');$('progress').classList.add('hide');$('analyze').disabled=true;pdfBytes=null;items=[];totalPages=0;};
 function extractID(t){
-  // Malaysian MyKad is exactly 12 digits. Prioritise it so adjacent labels
-  // such as "Jantina" never become part of the downloaded filename.
+  // Prefer explicit fields so unrelated table values cannot be mistaken for IDs.
+  // Consume exactly 12 digits for MyKad before looking at any other token.
   const source=String(t||'').replace(/\s+/g,' ');
-  const labels=/(?:NO\.?\s*(?:K\.?\s*P\.?|KAD\s*PENGENALAN|PENGENALAN|PASPORT|DOKUMEN)|IC\s*(?:NO\.?)?|MYKAD)\s*[:：-]?\s*/gi;
+  const labels=/(?:ID\s*PENGENALAN|NO\.?\s*(?:K\.?\s*P\.?|KAD\s*PENGENALAN|PENGENALAN|PASPORT|DOKUMEN)|IC\s*(?:NO\.?)?|MYKAD)\s*[:：-]?\s*/gi;
   let match;
   while((match=labels.exec(source))!==null){
     const after=source.slice(labels.lastIndex);
-    const ic=after.match(/^((?:\d[\s-]*){12})(?!\s*\d)/);
+    const ic=after.match(/^((?:\d[\s-]*){12})(?![\s-]*\d)/);
     if(ic)return ic[1].replace(/\D/g,'');
-    // For non-MyKad IDs, read just the immediate token and never include
-    // a following document field such as "Jantina".
     const other=after.match(/^([A-Z0-9]+(?:-[A-Z0-9]+)*)\b/i);
-    if(other){const id=normalize(other[1]);if(valid(id)&&!/^JANTINA$/i.test(id))return id;}
+    if(other){const id=normalize(other[1]);if(valid(id)&&!['JANTINA','SEKOLAH','TINGKATAN'].includes(id))return id;}
   }
-  const standalone=source.match(/(?<!\d)\d{12}(?!\d)/);
-  return standalone?standalone[0]:'';
+  return'';
 }
-function extractName(t){let m=t.match(/\bNama\s*[:：]\s*(.{4,110}?)(?=\s*(?:Tahun\s*\/\s*Tingkatan|Tingkatan|No\.?\s*K\.?\s*P\.?)|$)/i);if(m)return m[1].trim().replace(/\s+/g,' ');return '—';}
+function extractName(t){
+  const source=String(t||'').replace(/\s+/g,' ');
+  const pbd=source.match(/\bNAMA\s+MURID\s*[:：-]?\s*(.{3,125}?)(?=\s+(?:ID\s+PENGENALAN|TINGKATAN\s*\/|JANTINA|SEKOLAH))/i);
+  if(pbd)return pbd[1].trim();
+  const exam=source.match(/\bNama\s*[:：]\s*(.{4,125}?)(?=\s*(?:Tahun\s*\/\s*Tingkatan|Tingkatan|No\.?\s*K\.?\s*P\.?))/i);
+  return exam?exam[1].trim():'—';
+}
 function cleanItems(tokens){const filtered=tokens.map(x=>String(x.str||'').trim()).filter(Boolean);return filtered.join(' ').replace(/\s+/g,' ');}
 async function analyze(){if(!file.files[0]||working)return;if(!window.pdfjsLib||!window.PDFLib||!window.JSZip){showStatus('Pustaka PDF tidak dapat dimuatkan. Semak sambungan Internet dan buka semula halaman.','error');return;}busy(true);$('results').classList.add('hide');try{showStatus('Membaca halaman PDF…');progress(2);pdfBytes=new Uint8Array(await file.files[0].arrayBuffer());const doc=await pdfjsLib.getDocument({data:pdfBytes.slice()}).promise;totalPages=doc.numPages;const pages=[];for(let i=1;i<=totalPages;i++){const p=await doc.getPage(i);const c=await p.getTextContent();const t=cleanItems(c.items);pages.push({num:i,text:t,blank:!t.trim()&&p.getOperatorList?false:false});if(i%3===0||i===totalPages){progress(Math.floor(i/totalPages*78));await new Promise(r=>setTimeout(r,0));}}
 // Distinguish a truly empty page from an image-only scanned page: check its drawing operations.
 for(let i=0;i<pages.length;i++){if(!pages[i].text){const pg=await doc.getPage(i+1);const ops=await pg.getOperatorList();pages[i].blank=ops.fnArray.length===0;}}
-const relevant=$('skipBlank').checked?pages.filter(p=>!p.blank):pages;const per=Number($('mode').value);items=[];for(let i=0;i<relevant.length;i+=per){const chunk=relevant.slice(i,i+per);const first=chunk.find(p=>p.text)||chunk[0];const text=chunk.map(p=>p.text).join(' ');items.push({pages:chunk.map(p=>p.num),name:extractName(first.text),id:extractID(text),original:extractID(text),exam:extractAssessment(first.text),originalExam:extractAssessment(first.text),year:extractYear(first.text),originalYear:extractYear(first.text),sourceHasText:!!text.trim()});}progress(100);render();$('results').classList.remove('hide');const blanks=pages.filter(p=>p.blank).length;showStatus(`Selesai membaca ${totalPages} halaman. ${items.length} slip disediakan${$('skipBlank').checked&&blanks?' ('+blanks+' halaman kosong diabaikan)':''}. Semak nama fail sebelum memuat turun.`);}catch(e){console.error(e);showStatus('Gagal membaca PDF: '+(e.message||String(e)),'error');}finally{busy(false);setTimeout(()=>{$('progress').classList.add('hide');},500);}}
+const relevant=$('skipBlank').checked?pages.filter(p=>!p.blank):pages;
+items=[];
+function addGroup(chunk){
+  if(!chunk.length)return;
+  const lead=chunk.find(p=>extractID(p.text))||chunk.find(p=>p.text)||chunk[0];
+  const allText=chunk.map(p=>p.text).join(' ');
+  const id=extractID(lead.text)||extractID(allText);
+  const exam=extractAssessment(lead.text)||extractAssessment(allText);
+  const year=extractYear(lead.text)||extractYear(allText);
+  items.push({pages:chunk.map(p=>p.num),name:extractName(lead.text),id,original:id,exam,originalExam:exam,year,originalYear:year,sourceHasText:!!allText.trim()});
+}
+if($('mode').value==='auto'){
+  let group=[];
+  for(const page of relevant){
+    const id=extractID(page.text);
+    // A new labelled student starts a new slip; a continuation without ID
+    // remains attached to the previous student, including signature pages.
+    const isStart=!!id&&/(?:ID\s*PENGENALAN|NO\.?\s*K\.?\s*P\.?|NO\.?\s*KAD\s*PENGENALAN)/i.test(page.text);
+    if(isStart&&group.length){addGroup(group);group=[];}
+    group.push(page);
+  }
+  addGroup(group);
+}else{
+  const per=Number($('mode').value);
+  for(let i=0;i<relevant.length;i+=per)addGroup(relevant.slice(i,i+per));
+}
+progress(100);render();$('results').classList.remove('hide');const blanks=pages.filter(p=>p.blank).length;showStatus(`Selesai membaca ${totalPages} halaman. ${items.length} slip disediakan${$('skipBlank').checked&&blanks?' ('+blanks+' halaman kosong diabaikan)':''}. Semak nama fail sebelum memuat turun.`);}catch(e){console.error(e);showStatus('Gagal membaca PDF: '+(e.message||String(e)),'error');}finally{busy(false);setTimeout(()=>{$('progress').classList.add('hide');},500);}}
 $('analyze').onclick=analyze;
 function statusFor(it){
   const id=normalize(it.id),exam=normalizedExam(it.exam),year=String(it.year||'').trim();

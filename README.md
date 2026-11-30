@@ -1,24 +1,33 @@
-# Pemisah Slip Keputusan V3
+# Pemisah Slip Keputusan V4 — PBD & Peperiksaan
 
-Sistem GitHub Pages (statik) untuk pecahkan PDF keputusan pukal kepada PDF individu.
+Sistem HTML statik untuk GitHub Pages. PDF diproses pada peranti pengguna (PDF.js + pdf-lib + JSZip dari CDN); PDF murid tidak dihantar ke server atau GitHub.
 
-**Nama fail:** `NoKP_Pentaksiran_Tahun.pdf`
+## Ciri utama
+- Muat naik satu fail PDF pukal.
+- Mod **Automatik** (disyorkan): setiap halaman yang bermula dengan No. KP / ID PENGENALAN memulakan slip murid baharu. Halaman sambungan tanpa pengenalan digabungkan dengan murid sebelumnya, termasuk halaman tandatangan PBD.
+- Mod manual 1 atau 2 halaman setiap murid untuk fail yang tidak mengikuti corak di atas.
+- Mengesan No. KP 12 digit atau ID dokumen alfanumerik, serta nama murid, jenis pentaksiran dan tahun.
+- Mengenali tajuk `PELAPORAN PENTAKSIRAN BILIK DARJAH AKHIR TAHUN 2026` sebagai `PBD` (bukan UASA walaupun terdapat lajur UASA di dalam jadual).
+- Sokong UASA, UPSA, PBD, PAT, PPT, Percubaan SPM, Percubaan STPM dan lain-lain jenis peperiksaan.
+- Semak atau ubah maklumat secara manual sebelum jana PDF, dan elak nama fail pendua.
+- Format `NoKP_Pentaksiran_Tahun.pdf`, contohnya `110720101457_PBD_2026.pdf`.
+- Muat turun PDF individu atau semua slip dalam ZIP.
 
-Contoh:
-- `120101011234_UASA_2026.pdf`
-- `120101011234_UPSA_2026.pdf`
-- `090811050418_PERCUBAAN_SPM_2026.pdf`
+## Pasang pada GitHub
+1. Buat repositori baharu.
+2. Muat naik `index.html` sahaja (README boleh disertakan).
+3. `Settings > Pages > Deploy from a branch > main > /(root) > Save`.
+4. Buka URL GitHub Pages; perlukan Internet untuk memuatkan pustaka CDN.
 
-## Cara guna
-1. Buka `index.html` melalui GitHub Pages.
-2. Muat naik PDF pukal yang mempunyai teks boleh dipilih.
-3. Pilih 1 atau 2 halaman setiap slip, kemudian Analisis PDF.
-4. Semak/betulkan No. KP, pentaksiran dan tahun pada setiap baris.
-5. Muat turun PDF individu atau ZIP.
+## Penggunaan
+1. Pilih PDF dan kekalkan `Automatik (ikut No. KP / ID Pengenalan)`.
+2. Klik `Analisis PDF`.
+3. Semak jumlah murid dan halaman setiap murid (contoh PBD: halaman 5–6 untuk seorang murid).
+4. Pastikan label dan nama fail betul, kemudian klik `Muat turun semua (ZIP)`.
 
-Sistem mengesan pentaksiran popular: UASA, UPSA, PBD, PAT, PPT, Percubaan SPM/STPM, SPM, STPM dan Ujian bernombor. Jenis lain boleh diisi manual. Pengesanan tahun mengutamakan label TAHUN/SESI pada tajuk. Entri tanpa pentaksiran atau tahun tidak dimuat turun sehingga diisi. Kombinasi NoKP+Pentaksiran+Tahun yang berulang disekat daripada ZIP untuk mengelakkan fail tertimpa.
-
-**Privasi:** PDF murid diproses pada pelayar pengguna; hanya `index.html` diterbitkan ke GitHub. **Had:** PDF imbasan tanpa teks tidak menyokong pengesanan automatik (masukkan maklumat manual). Format yang menggunakan jumlah halaman berubah-ubah untuk setiap murid perlu diasingkan dahulu atau gunakan mod tetap dengan teliti.
-
-## Publish
-Upload `index.html` ke repositori dan aktifkan GitHub Settings > Pages > Deploy from a branch > main / root.
+## Perhatian
+- PDF imbasan tanpa lapisan teks memerlukan OCR terlebih dahulu (tiada OCR dalam aplikasi ini).
+- Jika satu murid mempunyai dua slip dengan pentaksiran dan tahun sama, sistem akan meminta pembetulan supaya fail tidak saling menimpa.
+- Jika PDF mengandungi muka surat tanpa ID pada permulaan fail, semak secara manual sebelum muat turun.
+- Pemisahan menyalin halaman PDF asli tanpa merender semula.
+- Jangan muat naik fail keputusan murid ke repositori GitHub awam.
